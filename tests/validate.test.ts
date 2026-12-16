@@ -114,6 +114,30 @@ describe('关卡合法性校验', () => {
     expect(validateLevel(level).errors.join('\n')).toContain('至少为 3');
   });
 
+  it('莫比乌斯带必须恰有一个环绕方向，克莱因瓶必须双环绕并声明 twist', () => {
+    const base = planeLevel({
+      terrain: ['...', '...', '...'],
+      player: [1, 1],
+      boxes: [[0, 0]],
+      goals: [[2, 2]],
+      topology: { kind: 'mobius', wrapX: true, wrapY: false },
+    });
+    expect(validateLevel(base).valid).toBe(true);
+    base.topology = { kind: 'mobius', wrapX: true, wrapY: true };
+    expect(validateLevel(base).valid).toBe(false);
+    base.topology = { kind: 'mobius', wrapX: false, wrapY: false };
+    expect(validateLevel(base).valid).toBe(false);
+    base.topology = { kind: 'mobius', wrapX: false, wrapY: true };
+    expect(validateLevel(base).valid).toBe(true);
+
+    base.topology = { kind: 'klein', wrapX: true, wrapY: true, twist: 'x' };
+    expect(validateLevel(base).valid).toBe(true);
+    base.topology = { kind: 'klein', wrapX: true, wrapY: false, twist: 'x' } as unknown as typeof base.topology;
+    expect(validateLevel(base).valid).toBe(false);
+    base.topology = { kind: 'klein', wrapX: true, wrapY: true, twist: 'z' as 'x' };
+    expect(validateLevel(base).errors.join('\n')).toContain('twist');
+  });
+
   it('六面地图必须有六个面、faceSize ≤ 6、实体带 face', () => {
     const level = sphereLevel({
       faceSize: 3,

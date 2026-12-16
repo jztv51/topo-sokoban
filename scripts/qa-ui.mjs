@@ -149,8 +149,8 @@ check('首页标题', (await page.title()).includes('拓扑推箱子'));
 check('首页有主按钮', await page.$eval('.pixel-button--primary', (el) => el.textContent.includes('开始游戏')));
 await page.screenshot({ path: `${OUT}/home.png` });
 await goto('#/levels');
-check('关卡页有 27 张关卡卡片', (await page.$$('.level-card')).length === 27);
-check('关卡页不出现禁用术语', !(await page.$eval('body', (el) => /环面|球面|柱面|圆柱/.test(el.textContent))));
+check(`关卡页有 ${levels.length} 张关卡卡片`, (await page.$$('.level-card')).length === levels.length);
+check('关卡页不出现禁用术语', !(await page.$eval('body', (el) => /环面|球面|柱面|圆柱|莫比乌斯|克莱因/.test(el.textContent))));
 await page.screenshot({ path: `${OUT}/levels.png` });
 
 console.log('\n[2] 教学关 001：提示、计时、点选推箱、结算、进度、分享');
@@ -293,6 +293,30 @@ const tabCanvas = await canvasBox();
   await page.screenshot({ path: `${OUT}/sphere-tab.png` });
 }
 
+console.log('\n[7d] 扭转接缝：幽灵格点击与跨缝推箱（official-030，上下翻转）');
+await goto('#/play/official-030');
+for (const cell of [
+  { x: 3, y: 1 },
+  { x: 2, y: 1 },
+  { x: 1, y: 1 },
+  { x: 1, y: 0 },
+  { x: 2, y: 0 },
+]) {
+  await clickCanvasCell(levelById['official-030'], cell);
+}
+h = await hud();
+check('扭转接缝前把箱子推到顶行', h['步数'] === '5' && h['推动'] === '1', JSON.stringify(h));
+// 玩家在 (2,0)，向上跨过顶边接缝会落到 (3,7)；顶边幽灵格在画布上的坐标为 (2,0)。
+await clickCanvasCell(levelById['official-030'], { x: 2, y: 0 }, { visual: true });
+h = await hud();
+check('点击顶边幽灵格可跨扭转接缝移动（镜像到第 7 行）', h['步数'] === '6', JSON.stringify(h));
+await clickCanvasCell(levelById['official-030'], { x: 2, y: 7 });
+await clickCanvasCell(levelById['official-030'], { x: 2, y: 9 }, { visual: true });
+h = await hud();
+check('从扭转接缝继续向下可推箱到镜像列', h['步数'] === '8' && h['推动'] === '3', JSON.stringify(h));
+check('扭转接缝操作后没有出现页面错误', errors.length === 0, JSON.stringify(errors));
+await page.screenshot({ path: `${OUT}/game-mobius-y-2d-seam.png` });
+
 console.log('\n[8] 3D 预览');
 const previews = [
   ['official-011', 'plane', null],
@@ -300,6 +324,10 @@ const previews = [
   ['official-016', 'cylinder-y', null],
   ['official-020', 'torus', null],
   ['official-025', 'sphere-rounded', 'roundedCube'],
+  ['official-028', 'mobius-x', null],
+  ['official-030', 'mobius-y', null],
+  ['official-031', 'klein-x', null],
+  ['official-032', 'klein-y', null],
 ];
 for (const [id, name] of previews) {
   await goto(`#/play/${id}`);

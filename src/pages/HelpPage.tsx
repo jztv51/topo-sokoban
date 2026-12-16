@@ -83,6 +83,17 @@ export function HelpPage() {
           </section>
 
           <section className="pixel-panel help-card">
+            <h2>会翻面的棋盘</h2>
+            <p>
+              有些地图不仅边缘相接，绕一圈回来还会上下或左右对调。边缘外侧的箭头就是对面真实可点的位置；点它就会从正确的那一格出现。
+            </p>
+            <ul className="help-list">
+              <li>从这种接缝把箱子推出去时，箱子会落到镜像的那一行或那一列。</li>
+              <li>切到“3D”拖动，可以看到带子拧一圈、或者首尾翻转的整体样子。</li>
+            </ul>
+          </section>
+
+          <section className="pixel-panel help-card">
             <h2>疑似死局提醒</h2>
             <p>
               如果某只箱子已经明显推不到任何目标点（例如被推进墙角），界面会出现“疑似死局”的提示。它不会阻止你继续尝试；你可以撤销、重开，或者忽略它。

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildBoard, cellToEntity, entityToCell } from '../src/game/topology';
+import { buildBoard, cellToEntity, entityToCell, visualGridToCell } from '../src/game/topology';
 import { OPPOSITE_DIR, type Dir } from '../src/game/types';
 import { openPlane, planeLevel, sphereLevel } from './helpers';
 
@@ -72,6 +72,107 @@ describe('环面邻居', () => {
     const cell = entityToCell(level, { x: 0, y: 0 }, 3, 3, 0);
     expect(board.neighbors[cell * 4 + 0]).toBe(entityToCell(level, { x: 0, y: 2 }, 3, 3, 0));
     expect(board.neighbors[cell * 4 + 3]).toBe(entityToCell(level, { x: 2, y: 0 }, 3, 3, 0));
+  });
+});
+
+describe('扭转接缝邻居', () => {
+  const terrain = ['....', '....', '....', '....'];
+
+  it('莫比乌斯带左右环绕时，跨缝会上下镜像', () => {
+    const level = planeLevel({
+      terrain,
+      player: [1, 1],
+      boxes: [[0, 0]],
+      goals: [[2, 2]],
+      topology: { kind: 'mobius', wrapX: true, wrapY: false },
+    });
+    const board = buildBoard(level);
+    const rightTop = entityToCell(level, { x: 3, y: 0 }, 4, 4, 0);
+    const leftTop = entityToCell(level, { x: 0, y: 0 }, 4, 4, 0);
+    expect(board.neighbors[rightTop * 4 + 1]).toBe(entityToCell(level, { x: 0, y: 3 }, 4, 4, 0));
+    expect(board.neighbors[leftTop * 4 + 3]).toBe(entityToCell(level, { x: 3, y: 3 }, 4, 4, 0));
+    expect(board.nextDir[rightTop * 4 + 1]).toBe(1);
+    expect(board.nextDir[leftTop * 4 + 3]).toBe(3);
+    // 未开启环绕的方向仍然有边界
+    const top = entityToCell(level, { x: 1, y: 0 }, 4, 4, 0);
+    expect(board.neighbors[top * 4 + 0]).toBe(-1);
+  });
+
+  it('莫比乌斯带上下环绕时，跨缝会左右镜像', () => {
+    const level = planeLevel({
+      terrain,
+      player: [1, 1],
+      boxes: [[0, 0]],
+      goals: [[2, 2]],
+      topology: { kind: 'mobius', wrapX: false, wrapY: true },
+    });
+    const board = buildBoard(level);
+    const bottomLeft = entityToCell(level, { x: 0, y: 3 }, 4, 4, 0);
+    const topLeft = entityToCell(level, { x: 0, y: 0 }, 4, 4, 0);
+    expect(board.neighbors[bottomLeft * 4 + 2]).toBe(entityToCell(level, { x: 3, y: 0 }, 4, 4, 0));
+    expect(board.neighbors[topLeft * 4 + 0]).toBe(entityToCell(level, { x: 3, y: 3 }, 4, 4, 0));
+    expect(board.nextDir[bottomLeft * 4 + 2]).toBe(2);
+    const left = entityToCell(level, { x: 0, y: 1 }, 4, 4, 0);
+    expect(board.neighbors[left * 4 + 3]).toBe(-1);
+  });
+
+  it('克莱因瓶 twistX 只翻转左右环绕，上下环绕保持同列', () => {
+    const level = planeLevel({
+      terrain,
+      player: [1, 1],
+      boxes: [[0, 0]],
+      goals: [[2, 2]],
+      topology: { kind: 'klein', wrapX: true, wrapY: true, twist: 'x' },
+    });
+    const board = buildBoard(level);
+    const rightTop = entityToCell(level, { x: 3, y: 0 }, 4, 4, 0);
+    expect(board.neighbors[rightTop * 4 + 1]).toBe(entityToCell(level, { x: 0, y: 3 }, 4, 4, 0));
+    const bottom = entityToCell(level, { x: 1, y: 3 }, 4, 4, 0);
+    expect(board.neighbors[bottom * 4 + 2]).toBe(entityToCell(level, { x: 1, y: 0 }, 4, 4, 0));
+    expect(board.nextDir[rightTop * 4 + 1]).toBe(1);
+  });
+
+  it('克莱因瓶 twistY 只翻转上下环绕，左右环绕保持同行', () => {
+    const level = planeLevel({
+      terrain,
+      player: [1, 1],
+      boxes: [[0, 0]],
+      goals: [[2, 2]],
+      topology: { kind: 'klein', wrapX: true, wrapY: true, twist: 'y' },
+    });
+    const board = buildBoard(level);
+    const bottom = entityToCell(level, { x: 1, y: 3 }, 4, 4, 0);
+    expect(board.neighbors[bottom * 4 + 2]).toBe(entityToCell(level, { x: 2, y: 0 }, 4, 4, 0));
+    const right = entityToCell(level, { x: 3, y: 1 }, 4, 4, 0);
+    expect(board.neighbors[right * 4 + 1]).toBe(entityToCell(level, { x: 0, y: 1 }, 4, 4, 0));
+    expect(board.nextDir[bottom * 4 + 2]).toBe(2);
+  });
+
+  it('幽灵格按接缝映射回正确逻辑格', () => {
+    const mobius = buildBoard(
+      planeLevel({
+        terrain,
+        player: [1, 1],
+        boxes: [[0, 0]],
+        goals: [[2, 2]],
+        topology: { kind: 'mobius', wrapX: true, wrapY: false },
+      }),
+    );
+    expect(visualGridToCell(mobius, 4, 0)).toBe(entityToCell(mobius.level, { x: 0, y: 3 }, 4, 4, 0));
+    expect(visualGridToCell(mobius, -1, 1)).toBe(entityToCell(mobius.level, { x: 3, y: 2 }, 4, 4, 0));
+    expect(visualGridToCell(mobius, 1, 4)).toBe(-1);
+
+    const klein = buildBoard(
+      planeLevel({
+        terrain,
+        player: [1, 1],
+        boxes: [[0, 0]],
+        goals: [[2, 2]],
+        topology: { kind: 'klein', wrapX: true, wrapY: true, twist: 'y' },
+      }),
+    );
+    expect(visualGridToCell(klein, 0, 4)).toBe(entityToCell(klein.level, { x: 3, y: 0 }, 4, 4, 0));
+    expect(visualGridToCell(klein, 0, -1)).toBe(entityToCell(klein.level, { x: 3, y: 3 }, 4, 4, 0));
   });
 });
 

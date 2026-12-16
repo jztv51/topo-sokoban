@@ -33,7 +33,7 @@ export function LevelsPage({ progress }: LevelsPageProps) {
           <div>
             <p className="eyebrow">全部可选，无需解锁</p>
             <h1>关卡选择</h1>
-            <p className="muted">教学关会带你认识标记、推箱和会折起来的棋盘。按自己的节奏来。</p>
+            <p className="muted">教学关会带你认识标记、推箱和会折起来、会翻面的棋盘。按自己的节奏来。</p>
           </div>
           <div className="levels-summary pixel-panel">
             <span className="tiny-label">通关进度</span>

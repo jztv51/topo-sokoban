@@ -139,6 +139,35 @@ describe('跨接缝与跨棱推箱', () => {
     expect(game.getState().solved).toBe(true);
   });
 
+  it('莫比乌斯带跨缝推箱会落到镜像的那一行', () => {
+    const level = planeLevel({
+      terrain: ['....', '....', '....', '....'],
+      player: [2, 0],
+      boxes: [[3, 0]],
+      goals: [[0, 3]],
+      topology: { kind: 'mobius', wrapX: true, wrapY: false },
+    });
+    const game = new Game(buildBoard(level));
+    expect(game.move(1).ok).toBe(true);
+    expect(game.getState().solved).toBe(true);
+    expect(game.getState().pushes).toBe(1);
+    expect(game.getState().boxes).toContain(entityToCell(level, { x: 0, y: 3 }, 4, 4, 0));
+  });
+
+  it('克莱因瓶上下跨缝推箱会落到镜像的那一列', () => {
+    const level = planeLevel({
+      terrain: ['....', '....', '....', '....'],
+      player: [1, 2],
+      boxes: [[1, 3]],
+      goals: [[2, 0]],
+      topology: { kind: 'klein', wrapX: true, wrapY: true, twist: 'y' },
+    });
+    const game = new Game(buildBoard(level));
+    expect(game.move(2).ok).toBe(true);
+    expect(game.getState().solved).toBe(true);
+    expect(game.getState().boxes).toContain(entityToCell(level, { x: 2, y: 0 }, 4, 4, 0));
+  });
+
   it('六面体跨棱推箱需要正确运输方向', () => {
     // 玩家在 F 下边，箱子在相邻的 D 上边，向下推后箱子应落到 D 的下一行。
     const level = sphereLevel({

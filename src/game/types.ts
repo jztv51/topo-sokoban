@@ -5,7 +5,7 @@ export const DIRS: readonly Dir[] = [0, 1, 2, 3];
 export const OPPOSITE_DIR: readonly Dir[] = [2, 3, 0, 1];
 export const DIR_NAMES = ['上', '右', '下', '左'] as const;
 
-export type TopologyKind = 'plane' | 'cylinder' | 'torus' | 'sphere';
+export type TopologyKind = 'plane' | 'cylinder' | 'torus' | 'sphere' | 'mobius' | 'klein';
 export type SphereShape = 'cube' | 'roundedCube';
 export type SphereFace = 'U' | 'F' | 'R' | 'B' | 'L' | 'D';
 export const SPHERE_FACES: readonly SphereFace[] = ['U', 'F', 'R', 'B', 'L', 'D'];
@@ -34,11 +34,33 @@ export interface SphereTopology {
   shape: SphereShape;
 }
 
+/**
+ * 莫比乌斯带：只有一个方向首尾相接（wrapX 与 wrapY 恰有一个为 true）。
+ * 跨越接缝时，另一个方向的坐标镜像翻转。
+ */
+export interface MobiusTopology {
+  kind: 'mobius';
+  wrapX: boolean;
+  wrapY: boolean;
+}
+
+/**
+ * 克莱因瓶：两个方向都首尾相接；twist 指定的环绕轴在跨缝时翻转另一个坐标。
+ */
+export interface KleinTopology {
+  kind: 'klein';
+  wrapX: true;
+  wrapY: true;
+  twist: 'x' | 'y';
+}
+
 export type TopologySpec =
   | PlaneTopology
   | CylinderTopology
   | TorusTopology
-  | SphereTopology;
+  | SphereTopology
+  | MobiusTopology
+  | KleinTopology;
 
 export interface GridSpec {
   width: number;

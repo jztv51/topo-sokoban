@@ -33,15 +33,15 @@
 - `schemaVersion` 固定为 `"1.0"`。
 - `id`：1–64 位字母、数字、点、下划线、连字符。
 - `title`：1–80 个字符，非空。
-- `topology.kind`：`plane` / `cylinder` / `torus` / `sphere` 四选一。
+- `topology.kind`：`plane` / `cylinder` / `torus` / `sphere` / `mobius` / `klein` 六选一。
 - 地形字符：`#` 墙、`.` 地板、`~` 空洞。
 - **空洞只允许六面（sphere）关卡**。
 - 玩家起点唯一；箱子 1–6 只；箱子数必须等于目标点数。
 - 箱子不能重叠、目标点不能重复；玩家起点不能与箱子重叠；玩家可以站在目标点上；箱子可以一开始就放在目标点上。
 - 玩家、箱子、目标点都必须在可走地板 `.` 上，不能放在墙 `#` 或空洞 `~` 上。
-- 最大尺寸：平面/圆柱/环面宽、高均 ≤ 15；六面每面边长 N ≤ 6 且 N ≥ 2。
+- 最大尺寸：所有网格类关卡（平面/圆柱/环面/莫比乌斯带/克莱因瓶）宽、高均 ≤ 15；六面每面边长 N ≤ 6 且 N ≥ 2。
 
-## 非六面关卡（plane / cylinder / torus）
+## 网格关卡（plane / cylinder / torus / mobius / klein）
 
 ```json
 "topology": { "kind": "cylinder", "wrapX": true, "wrapY": false },
@@ -52,7 +52,18 @@
 - `plane`：`wrapX`、`wrapY` 必须为 `false`（或省略）。
 - `cylinder`：`wrapX`、`wrapY` 必须显式为布尔值，且**恰好一个为 true**。环绕轴尺寸至少为 3。
 - `torus`：`wrapX`、`wrapY` 必须都为 `true`；两个轴尺寸都至少为 3。
+- `mobius`：`wrapX`、`wrapY` 必须显式为布尔值，且**恰好一个为 true**。接缝是扭转的：跨过环绕方向的接缝时，另一坐标镜像翻转（`y → height−1−y` 或 `x → width−1−x`）。跨缝后继续直推时仍是同一个本地方向。环绕轴尺寸至少为 3。
+- `klein`：`wrapX`、`wrapY` 必须都为 `true`；`twist` 指定哪条轴的接缝发生镜像翻转（`"x"` 表示左右环绕翻转上下坐标，`"y"` 表示上下环绕翻转左右坐标）。两个轴尺寸都至少为 3。
 - `entities` 的坐标只有 `x`、`y`，不带 `face` 字段。
+
+扭转接缝示例（四种合法写法）：
+
+- `{ "kind": "mobius", "wrapX": true, "wrapY": false }`
+- `{ "kind": "mobius", "wrapX": false, "wrapY": true }`
+- `{ "kind": "klein", "wrapX": true, "wrapY": true, "twist": "x" }`
+- `{ "kind": "klein", "wrapX": true, "wrapY": true, "twist": "y" }`
+
+`mobius` 只有一条带边界的封闭方向（一个方向首尾相接并扭转）；`klein` 两个方向都闭合，其中一条接缝带扭转。两者在 2D 都用外侧幽灵格显示接缝对面，在 3D 预览中分别以扭转带和 8 字形浸入的闭合曲面呈现。逻辑上跨缝移动、推箱与普通相邻完全等价；推箱跨过扭转接缝时，箱子会落到镜像的那一行/列。
 
 ## 六面关卡（sphere）
 

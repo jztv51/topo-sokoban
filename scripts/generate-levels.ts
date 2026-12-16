@@ -972,6 +972,128 @@ const REGULAR_SPECS: RegularSpec[] = [
     pushMin: 6,
     solveBudgetMs: 1800,
   },
+
+  // ---------------- 莫比乌斯带 (official-028 ~ 030) ----------------
+  {
+    title: '翻面之后',
+    topology: { kind: 'mobius', wrapX: true, wrapY: false },
+    terrain: {
+      kind: 'grid',
+      rows: ['#######', '.......', '..#.#..', '.......', '..#.#..', '#######'],
+    },
+    boxes: 2,
+    steps: 30,
+    attempts: 20,
+    pullChance: 0.55,
+    minPulls: 4,
+    parMin: 4,
+    parMax: 16,
+    pushMin: 4,
+    solveBudgetMs: 1200,
+  },
+  {
+    title: '绕回背面',
+    topology: { kind: 'mobius', wrapX: true, wrapY: false },
+    terrain: {
+      kind: 'grid',
+      rows: [
+        '########',
+        '........',
+        '..#..#..',
+        '........',
+        '.#....#.',
+        '........',
+        '########',
+      ],
+    },
+    boxes: 3,
+    steps: 42,
+    attempts: 18,
+    pullChance: 0.55,
+    minPulls: 6,
+    parMin: 8,
+    parMax: 24,
+    pushMin: 6,
+    solveBudgetMs: 1500,
+  },
+  {
+    title: '上下颠倒',
+    topology: { kind: 'mobius', wrapX: false, wrapY: true },
+    terrain: {
+      kind: 'grid',
+      rows: [
+        '#....#',
+        '#....#',
+        '..##..',
+        '#....#',
+        '.#..#.',
+        '#....#',
+        '..##..',
+        '#....#',
+      ],
+    },
+    boxes: 2,
+    steps: 32,
+    attempts: 20,
+    pullChance: 0.55,
+    minPulls: 4,
+    parMin: 4,
+    parMax: 16,
+    pushMin: 4,
+    solveBudgetMs: 1200,
+  },
+
+  // ---------------- 克莱因瓶 (official-031 ~ 032) ----------------
+  {
+    title: '里外之间',
+    topology: { kind: 'klein', wrapX: true, wrapY: true, twist: 'x' },
+    terrain: {
+      kind: 'grid',
+      rows: [
+        '.......',
+        '..#.#..',
+        '.......',
+        '...#...',
+        '.......',
+        '..#.#..',
+        '.......',
+      ],
+    },
+    boxes: 2,
+    steps: 30,
+    attempts: 20,
+    pullChance: 0.55,
+    minPulls: 4,
+    parMin: 4,
+    parMax: 16,
+    pushMin: 4,
+    solveBudgetMs: 1200,
+  },
+  {
+    title: '交叉小径',
+    topology: { kind: 'klein', wrapX: true, wrapY: true, twist: 'y' },
+    terrain: {
+      kind: 'grid',
+      rows: [
+        '...##...',
+        '........',
+        '.#....#.',
+        '........',
+        '...#....',
+        '..#..#..',
+        '........',
+      ],
+    },
+    boxes: 3,
+    steps: 42,
+    attempts: 18,
+    pullChance: 0.55,
+    minPulls: 6,
+    parMin: 8,
+    parMax: 24,
+    pushMin: 6,
+    solveBudgetMs: 1500,
+  },
 ];
 
 function main(): void {
@@ -1009,7 +1131,15 @@ function main(): void {
     if (!validation.valid) throw new Error(`生成的关卡不合法: ${validation.errors.join('; ')}`);
     levels.push(level);
     console.log(
-      `✓ ${id} ${level.title} [${level.topology.kind}${level.topology.kind === 'cylinder' ? (level.topology.wrapX ? ' wrapX' : ' wrapY') : ''}] 步数 ${level.meta.parMoves} 推动 ${level.meta.parPushes}`,
+      `✓ ${id} ${level.title} [${level.topology.kind}${
+        level.topology.kind === 'cylinder' || level.topology.kind === 'mobius'
+          ? level.topology.wrapX
+            ? ' wrapX'
+            : ' wrapY'
+          : level.topology.kind === 'klein'
+            ? ` twist${level.topology.twist.toUpperCase()}`
+            : ''
+      }] 步数 ${level.meta.parMoves} 推动 ${level.meta.parPushes}`,
     );
     index++;
   }

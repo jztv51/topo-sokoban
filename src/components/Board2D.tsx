@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { MouseEvent as ReactMouseEvent } from 'react';
-import { FACE_NET, cellToEntity, faceAtNetSlot } from '../game/topology';
+import { FACE_NET, cellToEntity, faceAtNetSlot, gridWrap, visualGridToCell } from '../game/topology';
 import { SPHERE_FACES, type Board, type Dir, type GameState, type Move } from '../game/types';
 
 interface Board2DProps {
@@ -81,23 +81,13 @@ const COLORS = {
   playerFoot: '#1a2740',
   markerMove: '#ffd166',
   markerPush: '#6fffe0',
-  markerBg: 'rgba(17, 13, 35, 0.86)',
+  // 标记只盖住格子中间的一小块，底色半透明，避免挡住箱子和地形。
+  markerBg: 'rgba(17, 13, 35, 0.5)',
 };
-
-function wrapMod(value: number, mod: number): number {
-  return ((value % mod) + mod) % mod;
-}
-
-function getWrap(board: Board): { wrapX: boolean; wrapY: boolean } {
-  const topo = board.topology;
-  if (topo.kind === 'cylinder') return { wrapX: topo.wrapX === true, wrapY: topo.wrapY === true };
-  if (topo.kind === 'torus') return { wrapX: true, wrapY: true };
-  return { wrapX: false, wrapY: false };
-}
 
 function computeLayout(board: Board, availableW: number, availableH: number, zoomed: boolean): LayoutInfo {
   const sphere = board.kind === 'sphere';
-  const isGridWrap = getWrap(board);
+  const isGridWrap = gridWrap(board.topology);
   const padL = !sphere && isGridWrap.wrapX ? 1 : 0;
   const padR = !sphere && isGridWrap.wrapX ? 1 : 0;
   const padT = !sphere && isGridWrap.wrapY ? 1 : 0;
@@ -262,7 +252,7 @@ function drawMarker(
   push: boolean,
 ): void {
   const color = push ? COLORS.markerPush : COLORS.markerMove;
-  const radius = size * 0.36;
+  const radius = size * 0.27;
   ctx.save();
   ctx.translate(cx, cy);
   // 深色八边形底
@@ -280,7 +270,7 @@ function drawMarker(
   ctx.closePath();
   ctx.fillStyle = COLORS.markerBg;
   ctx.fill();
-  ctx.lineWidth = Math.max(1.5, size * 0.055);
+  ctx.lineWidth = Math.max(1.4, size * 0.045);
   ctx.strokeStyle = color;
   ctx.stroke();
 
@@ -297,8 +287,8 @@ function drawMarker(
   ctx.closePath();
   ctx.fillStyle = color;
   ctx.fill();
-  ctx.lineWidth = Math.max(1, size * 0.03);
-  ctx.strokeStyle = 'rgba(18, 13, 35, 0.55)';
+  ctx.lineWidth = Math.max(0.8, size * 0.024);
+  ctx.strokeStyle = 'rgba(18, 13, 35, 0.45)';
   ctx.stroke();
   ctx.restore();
 }
@@ -377,7 +367,6 @@ function drawGridBoard(
   layout: LayoutInfo,
 ): void {
   const cell = layout.cell;
-  const wrap = getWrap(board);
   const padL = layout.padL;
   const padT = layout.padT;
   const content = gridContentMap(state);
@@ -387,9 +376,10 @@ function drawGridBoard(
     for (let vx = 0; vx < layout.cols; vx++) {
       const isGhost =
         vx < padL || vx >= padL + board.width || vy < padT || vy >= padT + board.height;
-      const logicalX = wrapMod(vx - padL, board.width);
-      const logicalY = wrapMod(vy - padT, board.height);
-      const logicalCell = logicalY * board.width + logicalX;
+      const logicalCell = visualGridToCell(board, vx - padL, vy - padT);
+      if (logicalCell < 0) continue;
+      const logicalX = logicalCell % board.width;
+      const logicalY = Math.floor(logicalCell / board.width);
       const terrain = board.terrain[logicalCell];
       const c = content.byCell(logicalCell);
       const px = vx * cell;
@@ -657,9 +647,8 @@ export function Board2D({ board, state, legalMoves, onMove, onInvalid, readOnly 
       const vx = Math.floor(x / cell);
       const vy = Math.floor(y / cell);
       if (vx < 0 || vy < 0 || vx >= layout.cols || vy >= layout.rows) return;
-      const lx = wrapMod(vx - layout.padL, board.width);
-      const ly = wrapMod(vy - layout.padT, board.height);
-      logicalCell = ly * board.width + lx;
+      logicalCell = visualGridToCell(board, vx - layout.padL, vy - layout.padT);
+      if (logicalCell < 0) return;
     }
 
     const move = legalMoves.find((m) => m.target === logicalCell);

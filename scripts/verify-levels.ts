@@ -24,6 +24,8 @@ const FORBIDDEN_UI_TERMS = ['环面', '球面', '柱面', '圆柱', '拓扑', '�
 function topologyLabel(level: LevelData): string {
   const t = level.topology;
   if (t.kind === 'cylinder') return t.wrapX ? '圆柱（左右环绕）' : '圆柱（上下环绕）';
+  if (t.kind === 'mobius') return t.wrapX ? '莫比乌斯带（左右扭转）' : '莫比乌斯带（上下扭转）';
+  if (t.kind === 'klein') return `克莱因瓶（${t.twist === 'x' ? '左右扭转' : '上下扭转'}）`;
   if (t.kind === 'sphere') return `类球面（${t.faceSize}×${t.faceSize}×6，${t.shape}）`;
   return t.kind === 'torus' ? '环面' : '平面';
 }
@@ -41,7 +43,7 @@ function main(): void {
     errors.push(`教学关数量必须在 3–5 之间，当前 ${tutorials.length}`);
   }
   const kinds = new Set<string>(levels.map((l) => l.topology?.kind));
-  for (const kind of ['plane', 'cylinder', 'torus', 'sphere']) {
+  for (const kind of ['plane', 'cylinder', 'torus', 'sphere', 'mobius', 'klein']) {
     if (!kinds.has(kind)) errors.push(`缺少拓扑类型的官方关卡：${kind}`);
   }
   if (!levels.some((l) => l.topology?.kind === 'cylinder' && l.topology.wrapX === true)) {
@@ -49,6 +51,18 @@ function main(): void {
   }
   if (!levels.some((l) => l.topology?.kind === 'cylinder' && l.topology.wrapY === true)) {
     errors.push('缺少上下环绕的圆柱关卡');
+  }
+  if (!levels.some((l) => l.topology?.kind === 'mobius' && l.topology.wrapX === true)) {
+    errors.push('缺少左右扭转的莫比乌斯带关卡');
+  }
+  if (!levels.some((l) => l.topology?.kind === 'mobius' && l.topology.wrapY === true)) {
+    errors.push('缺少上下扭转的莫比乌斯带关卡');
+  }
+  if (!levels.some((l) => l.topology?.kind === 'klein' && l.topology.twist === 'x')) {
+    errors.push('缺少左右扭转的克莱因瓶关卡');
+  }
+  if (!levels.some((l) => l.topology?.kind === 'klein' && l.topology.twist === 'y')) {
+    errors.push('缺少上下扭转的克莱因瓶关卡');
   }
 
   const ids = new Set<string>();

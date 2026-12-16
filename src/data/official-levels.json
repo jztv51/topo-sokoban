@@ -1727,5 +1727,303 @@
         "...."
       ]
     }
+  },
+  {
+    "schemaVersion": "1.0",
+    "id": "official-028",
+    "title": "翻面之后",
+    "topology": {
+      "kind": "mobius",
+      "wrapX": true,
+      "wrapY": false
+    },
+    "entities": {
+      "player": {
+        "x": 1,
+        "y": 2
+      },
+      "boxes": [
+        {
+          "x": 6,
+          "y": 3
+        },
+        {
+          "x": 0,
+          "y": 4
+        }
+      ],
+      "goals": [
+        {
+          "x": 1,
+          "y": 1
+        },
+        {
+          "x": 2,
+          "y": 1
+        }
+      ]
+    },
+    "meta": {
+      "isTutorial": false,
+      "solvable": true,
+      "parMoves": 16,
+      "parPushes": 8,
+      "solverStatus": "solvable"
+    },
+    "grid": {
+      "width": 7,
+      "height": 6,
+      "terrain": [
+        "#######",
+        ".......",
+        "..#.#..",
+        ".......",
+        "..#.#..",
+        "#######"
+      ]
+    }
+  },
+  {
+    "schemaVersion": "1.0",
+    "id": "official-029",
+    "title": "绕回背面",
+    "topology": {
+      "kind": "mobius",
+      "wrapX": true,
+      "wrapY": false
+    },
+    "entities": {
+      "player": {
+        "x": 0,
+        "y": 4
+      },
+      "boxes": [
+        {
+          "x": 7,
+          "y": 2
+        },
+        {
+          "x": 2,
+          "y": 4
+        },
+        {
+          "x": 4,
+          "y": 4
+        }
+      ],
+      "goals": [
+        {
+          "x": 3,
+          "y": 1
+        },
+        {
+          "x": 7,
+          "y": 3
+        },
+        {
+          "x": 7,
+          "y": 5
+        }
+      ]
+    },
+    "meta": {
+      "isTutorial": false,
+      "solvable": true,
+      "parMoves": 23,
+      "parPushes": 11,
+      "solverStatus": "solvable"
+    },
+    "grid": {
+      "width": 8,
+      "height": 7,
+      "terrain": [
+        "########",
+        "........",
+        "..#..#..",
+        "........",
+        ".#....#.",
+        "........",
+        "########"
+      ]
+    }
+  },
+  {
+    "schemaVersion": "1.0",
+    "id": "official-030",
+    "title": "上下颠倒",
+    "topology": {
+      "kind": "mobius",
+      "wrapX": false,
+      "wrapY": true
+    },
+    "entities": {
+      "player": {
+        "x": 4,
+        "y": 1
+      },
+      "boxes": [
+        {
+          "x": 2,
+          "y": 0
+        },
+        {
+          "x": 2,
+          "y": 7
+        }
+      ],
+      "goals": [
+        {
+          "x": 4,
+          "y": 2
+        },
+        {
+          "x": 1,
+          "y": 7
+        }
+      ]
+    },
+    "meta": {
+      "isTutorial": false,
+      "solvable": true,
+      "parMoves": 14,
+      "parPushes": 5,
+      "solverStatus": "solvable"
+    },
+    "grid": {
+      "width": 6,
+      "height": 8,
+      "terrain": [
+        "#....#",
+        "#....#",
+        "..##..",
+        "#....#",
+        ".#..#.",
+        "#....#",
+        "..##..",
+        "#....#"
+      ]
+    }
+  },
+  {
+    "schemaVersion": "1.0",
+    "id": "official-031",
+    "title": "里外之间",
+    "topology": {
+      "kind": "klein",
+      "wrapX": true,
+      "wrapY": true,
+      "twist": "x"
+    },
+    "entities": {
+      "player": {
+        "x": 2,
+        "y": 2
+      },
+      "boxes": [
+        {
+          "x": 4,
+          "y": 0
+        },
+        {
+          "x": 1,
+          "y": 2
+        }
+      ],
+      "goals": [
+        {
+          "x": 1,
+          "y": 5
+        },
+        {
+          "x": 4,
+          "y": 6
+        }
+      ]
+    },
+    "meta": {
+      "isTutorial": false,
+      "solvable": true,
+      "parMoves": 16,
+      "parPushes": 11,
+      "solverStatus": "solvable"
+    },
+    "grid": {
+      "width": 7,
+      "height": 7,
+      "terrain": [
+        ".......",
+        "..#.#..",
+        ".......",
+        "...#...",
+        ".......",
+        "..#.#..",
+        "......."
+      ]
+    }
+  },
+  {
+    "schemaVersion": "1.0",
+    "id": "official-032",
+    "title": "交叉小径",
+    "topology": {
+      "kind": "klein",
+      "wrapX": true,
+      "wrapY": true,
+      "twist": "y"
+    },
+    "entities": {
+      "player": {
+        "x": 1,
+        "y": 3
+      },
+      "boxes": [
+        {
+          "x": 7,
+          "y": 0
+        },
+        {
+          "x": 4,
+          "y": 2
+        },
+        {
+          "x": 5,
+          "y": 4
+        }
+      ],
+      "goals": [
+        {
+          "x": 6,
+          "y": 1
+        },
+        {
+          "x": 4,
+          "y": 2
+        },
+        {
+          "x": 5,
+          "y": 2
+        }
+      ]
+    },
+    "meta": {
+      "isTutorial": false,
+      "solvable": true,
+      "parMoves": 22,
+      "parPushes": 10,
+      "solverStatus": "solvable"
+    },
+    "grid": {
+      "width": 8,
+      "height": 7,
+      "terrain": [
+        "...##...",
+        "........",
+        ".#....#.",
+        "........",
+        "...#....",
+        "..#..#..",
+        "........"
+      ]
+    }
   }
 ]

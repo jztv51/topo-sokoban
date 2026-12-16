@@ -8,9 +8,40 @@ import {
   type SphereFace,
   type SphereTopology,
   type Terrain,
+  type TopologySpec,
 } from './types';
 
 export type Vec3 = readonly [number, number, number];
+
+/** 矩形网格棋盘的四条边如何与对侧连接；twistX/twistY 表示跨缝时翻转另一坐标。 */
+export interface GridWrap {
+  wrapX: boolean;
+  wrapY: boolean;
+  twistX: boolean;
+  twistY: boolean;
+}
+
+/** 读取矩形网格拓扑的环绕与扭转信息。平面/圆柱/环面无扭转。 */
+export function gridWrap(topo: TopologySpec): GridWrap {
+  switch (topo.kind) {
+    case 'cylinder':
+      return { wrapX: topo.wrapX === true, wrapY: topo.wrapY === true, twistX: false, twistY: false };
+    case 'torus':
+      return { wrapX: true, wrapY: true, twistX: false, twistY: false };
+    case 'mobius':
+      return {
+        wrapX: topo.wrapX === true,
+        wrapY: topo.wrapY === true,
+        twistX: topo.wrapX === true,
+        twistY: topo.wrapY === true,
+      };
+    case 'klein':
+      return { wrapX: true, wrapY: true, twistX: topo.twist === 'x', twistY: topo.twist === 'y' };
+    case 'sphere':
+    case 'plane':
+      return { wrapX: false, wrapY: false, twistX: false, twistY: false };
+  }
+}
 
 export interface FaceBasis {
   /** 面的外法线。 */
@@ -131,6 +162,38 @@ export function cellToEntity(board: Board, cell: number): { face?: SphereFace; x
   return { x: cell % board.width, y: Math.floor(cell / board.width) };
 }
 
+/**
+ * 把 2D 可视棋盘（含环绕幽灵格）上的格子坐标映射回逻辑格编号。
+ * 支持平面、圆柱、环面、莫比乌斯带和克莱因瓶；越界且不环绕时返回 -1。
+ */
+export function visualGridToCell(board: Board, vx: number, vy: number): number {
+  if (!Number.isInteger(vx) || !Number.isInteger(vy)) return -1;
+  if (board.kind === 'sphere') return -1;
+  const { wrapX, wrapY, twistX, twistY } = gridWrap(board.topology);
+  const width = board.width;
+  const height = board.height;
+  let qx = 0;
+  let qy = 0;
+  let x = vx;
+  let y = vy;
+  if (wrapX) {
+    qx = Math.floor(x / width);
+    x -= qx * width;
+  } else if (x < 0 || x >= width) {
+    return -1;
+  }
+  if (wrapY) {
+    qy = Math.floor(y / height);
+    y -= qy * height;
+  } else if (y < 0 || y >= height) {
+    return -1;
+  }
+  // 每跨越一次接缝就翻转一次另一坐标；支持的拓扑至多只有一个扭转轴。
+  if (twistX && Math.abs(qx) % 2 === 1) y = height - 1 - y;
+  if (twistY && Math.abs(qy) % 2 === 1) x = width - 1 - x;
+  return y * width + x;
+}
+
 /** 根据关卡数据编译逻辑棋盘。调用前应先通过 validateLevel。 */
 export function buildBoard(level: LevelData): Board {
   const topo = level.topology;
@@ -142,8 +205,7 @@ export function buildBoard(level: LevelData): Board {
   const height = grid.height;
   const cellCount = width * height;
   const cellsPerFace = cellCount;
-  const wrapX = topo.kind === 'cylinder' || topo.kind === 'torus' ? topo.wrapX === true : false;
-  const wrapY = topo.kind === 'cylinder' || topo.kind === 'torus' ? topo.wrapY === true : false;
+  const { wrapX, wrapY, twistX, twistY } = gridWrap(topo);
 
   const terrain: Terrain[] = new Array(cellCount);
   for (let y = 0; y < height; y++) {
@@ -171,20 +233,29 @@ export function buildBoard(level: LevelData): Board {
         else if (dir === 2) ny += 1;
         else nx -= 1;
 
+        let crossedX = false;
+        let crossedY = false;
         if (nx < 0) {
           if (wrapX) nx += width;
           else continue;
+          crossedX = true;
         } else if (nx >= width) {
           if (wrapX) nx -= width;
           else continue;
+          crossedX = true;
         }
         if (ny < 0) {
           if (wrapY) ny += height;
           else continue;
+          crossedY = true;
         } else if (ny >= height) {
           if (wrapY) ny -= height;
           else continue;
+          crossedY = true;
         }
+        // 跨越扭转接缝时，另一坐标镜像翻转。一次移动只会跨一个方向的接缝。
+        if (crossedX && twistX) ny = height - 1 - ny;
+        if (crossedY && twistY) nx = width - 1 - nx;
         const target = ny * width + nx;
         neighbors[cell * 4 + dir] = target;
         nextDir[cell * 4 + dir] = dir;

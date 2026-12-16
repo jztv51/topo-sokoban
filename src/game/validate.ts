@@ -17,7 +17,7 @@ function isInt(v: unknown): v is number {
 }
 
 interface Geometry {
-  kind: 'plane' | 'cylinder' | 'torus' | 'sphere';
+  kind: 'plane' | 'cylinder' | 'torus' | 'sphere' | 'mobius' | 'klein';
   width: number;
   height: number;
   faceSize: number;
@@ -97,6 +97,35 @@ export function validateLevel(input: unknown): ValidationResult {
         wrapX: true,
         wrapY: true,
       };
+    } else if (kind === 'mobius') {
+      if (typeof topo.wrapX !== 'boolean' || typeof topo.wrapY !== 'boolean') {
+        push('莫比乌斯带地图必须显式声明 wrapX / wrapY 布尔值');
+      } else if (topo.wrapX === topo.wrapY) {
+        push('莫比乌斯带地图必须且只能开启一个环绕方向');
+      }
+      geometry = {
+        kind: 'mobius',
+        width: 0,
+        height: 0,
+        faceSize: 0,
+        wrapX: topo.wrapX === true,
+        wrapY: topo.wrapY === true,
+      };
+    } else if (kind === 'klein') {
+      if (topo.wrapX !== true || topo.wrapY !== true) {
+        push('克莱因瓶地图必须同时开启 wrapX 与 wrapY');
+      }
+      if (topo.twist !== 'x' && topo.twist !== 'y') {
+        push('克莱因瓶地图的 twist 必须为 "x" 或 "y"');
+      }
+      geometry = {
+        kind: 'klein',
+        width: 0,
+        height: 0,
+        faceSize: 0,
+        wrapX: true,
+        wrapY: true,
+      };
     } else if (kind === 'sphere') {
       if (!isInt(topo.faceSize) || topo.faceSize < 2 || topo.faceSize > 6) {
         push('六面地图的 faceSize 必须是 2–6 的整数');
@@ -113,7 +142,7 @@ export function validateLevel(input: unknown): ValidationResult {
         wrapY: false,
       };
     } else {
-      push('topology.kind 必须是 plane、cylinder、torus 或 sphere');
+      push('topology.kind 必须是 plane、cylinder、torus、sphere、mobius 或 klein');
     }
   }
 
