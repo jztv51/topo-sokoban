@@ -1,0 +1,39 @@
+{
+  "name": "topo-sokoban",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "拓扑推箱子 —— 带表面拓扑的纯前端推箱解谜游戏",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "qa:ui": "node scripts/qa-ui.mjs",
+    "verify:levels": "node scripts/run-ts.mjs scripts/verify-levels.ts",
+    "generate:levels": "node scripts/run-ts.mjs scripts/generate-levels.ts"
+  },
+  "dependencies": {
+    "@fontsource/fusion-pixel-12px-proportional-sc": "^5.3.1",
+    "@fontsource/press-start-2p": "^5.3.1",
+    "lz-string": "^1.5.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.187.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "puppeteer-core": "^26.2.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}

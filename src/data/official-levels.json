@@ -1,0 +1,1731 @@
+[
+  {
+    "schemaVersion": "1.0",
+    "id": "official-001",
+    "title": "初次推动",
+    "topology": {
+      "kind": "plane",
+      "wrapX": false,
+      "wrapY": false
+    },
+    "grid": {
+      "width": 5,
+      "height": 5,
+      "terrain": [
+        "#####",
+        "#...#",
+        "#...#",
+        "#...#",
+        "#####"
+      ]
+    },
+    "entities": {
+      "player": {
+        "x": 1,
+        "y": 3
+      },
+      "boxes": [
+        {
+          "x": 1,
+          "y": 2
+        }
+      ],
+      "goals": [
+        {
+          "x": 1,
+          "y": 1
+        }
+      ]
+    },
+    "meta": {
+      "isTutorial": true,
+      "solvable": true,
+      "parMoves": 1,
+      "parPushes": 1,
+      "solverStatus": "solvable"
+    }
+  },
+  {
+    "schemaVersion": "1.0",
+    "id": "official-002",
+    "title": "两只箱子",
+    "topology": {
+      "kind": "plane",
+      "wrapX": false,
+      "wrapY": false
+    },
+    "grid": {
+      "width": 7,
+      "height": 7,
+      "terrain": [
+        "#######",
+        "#.....#",
+        "#.....#",
+        "#.....#",
+        "#.....#",
+        "#.....#",
+        "#######"
+      ]
+    },
+    "entities": {
+      "player": {
+        "x": 3,
+        "y": 5
+      },
+      "boxes": [
+        {
+          "x": 2,
+          "y": 2
+        },
+        {
+          "x": 4,
+          "y": 2
+        }
+      ],
+      "goals": [
+        {
+          "x": 2,
+          "y": 4
+        },
+        {
+          "x": 4,
+          "y": 4
+        }
+      ]
+    },
+    "meta": {
+      "isTutorial": true,
+      "solvable": true,
+      "parMoves": 13,
+      "parPushes": 4,
+      "solverStatus": "solvable"
+    }
+  },
+  {
+    "schemaVersion": "1.0",
+    "id": "official-003",
+    "title": "绕到那边",
+    "topology": {
+      "kind": "cylinder",
+      "wrapX": true,
+      "wrapY": false
+    },
+    "grid": {
+      "width": 7,
+      "height": 5,
+      "terrain": [
+        "#######",
+        ".......",
+        ".......",
+        ".......",
+        "#######"
+      ]
+    },
+    "entities": {
+      "player": {
+        "x": 1,
+        "y": 2
+      },
+      "boxes": [
+        {
+          "x": 0,
+          "y": 2
+        }
+      ],
+      "goals": [
+        {
+          "x": 5,
+          "y": 2
+        }
+      ]
+    },
+    "meta": {
+      "isTutorial": true,
+      "solvable": true,
+      "parMoves": 2,
+      "parPushes": 2,
+      "solverStatus": "solvable"
+    }
+  },
+  {
+    "schemaVersion": "1.0",
+    "id": "official-004",
+    "title": "四面八方",
+    "topology": {
+      "kind": "torus",
+      "wrapX": true,
+      "wrapY": true
+    },
+    "grid": {
+      "width": 6,
+      "height": 6,
+      "terrain": [
+        "......",
+        "......",
+        "......",
+        "......",
+        "......",
+        "......"
+      ]
+    },
+    "entities": {
+      "player": {
+        "x": 1,
+        "y": 5
+      },
+      "boxes": [
+        {
+          "x": 1,
+          "y": 0
+        }
+      ],
+      "goals": [
+        {
+          "x": 1,
+          "y": 1
+        }
+      ]
+    },
+    "meta": {
+      "isTutorial": true,
+      "solvable": true,
+      "parMoves": 1,
+      "parPushes": 1,
+      "solverStatus": "solvable"
+    }
+  },
+  {
+    "schemaVersion": "1.0",
+    "id": "official-005",
+    "title": "拐个弯",
+    "topology": {
+      "kind": "sphere",
+      "faceSize": 3,
+      "shape": "cube"
+    },
+    "faces": {
+      "U": [
+        "...",
+        "...",
+        "..."
+      ],
+      "F": [
+        "...",
+        "...",
+        "..."
+      ],
+      "R": [
+        "...",
+        "...",
+        "..."
+      ],
+      "B": [
+        "...",
+        "...",
+        "..."
+      ],
+      "L": [
+        "...",
+        "...",
+        "..."
+      ],
+      "D": [
+        "...",
+        "...",
+        "..."
+      ]
+    },
+    "entities": {
+      "player": {
+        "face": "F",
+        "x": 1,
+        "y": 2
+      },
+      "boxes": [
+        {
+          "face": "D",
+          "x": 1,
+          "y": 0
+        }
+      ],
+      "goals": [
+        {
+          "face": "D",
+          "x": 1,
+          "y": 1
+        }
+      ]
+    },
+    "meta": {
+      "isTutorial": true,
+      "solvable": true,
+      "parMoves": 1,
+      "parPushes": 1,
+      "solverStatus": "solvable"
+    }
+  },
+  {
+    "schemaVersion": "1.0",
+    "id": "official-006",
+    "title": "小小转角",
+    "topology": {
+      "kind": "plane",
+      "wrapX": false,
+      "wrapY": false
+    },
+    "entities": {
+      "player": {
+        "x": 1,
+        "y": 4
+      },
+      "boxes": [
+        {
+          "x": 4,
+          "y": 2
+        },
+        {
+          "x": 1,
+          "y": 3
+        }
+      ],
+      "goals": [
+        {
+          "x": 1,
+          "y": 1
+        },
+        {
+          "x": 2,
+          "y": 2
+        }
+      ]
+    },
+    "meta": {
+      "isTutorial": false,
+      "solvable": true,
+      "parMoves": 14,
+      "parPushes": 6,
+      "solverStatus": "solvable"
+    },
+    "grid": {
+      "width": 7,
+      "height": 6,
+      "terrain": [
+        "#######",
+        "#.....#",
+        "#..#..#",
+        "#.....#",
+        "#.....#",
+        "#######"
+      ]
+    }
+  },
+  {
+    "schemaVersion": "1.0",
+    "id": "official-007",
+    "title": "对称的墙",
+    "topology": {
+      "kind": "plane",
+      "wrapX": false,
+      "wrapY": false
+    },
+    "entities": {
+      "player": {
+        "x": 5,
+        "y": 1
+      },
+      "boxes": [
+        {
+          "x": 2,
+          "y": 2
+        },
+        {
+          "x": 5,
+          "y": 4
+        }
+      ],
+      "goals": [
+        {
+          "x": 3,
+          "y": 4
+        },
+        {
+          "x": 3,
+          "y": 5
+        }
+      ]
+    },
+    "meta": {
+      "isTutorial": false,
+      "solvable": true,
+      "parMoves": 18,
+      "parPushes": 6,
+      "solverStatus": "solvable"
+    },
+    "grid": {
+      "width": 8,
+      "height": 7,
+      "terrain": [
+        "########",
+        "#......#",
+        "#..##..#",
+        "#..##..#",
+        "#......#",
+        "#......#",
+        "########"
+      ]
+    }
+  },
+  {
+    "schemaVersion": "1.0",
+    "id": "official-008",
+    "title": "方寸之间",
+    "topology": {
+      "kind": "plane",
+      "wrapX": false,
+      "wrapY": false
+    },
+    "entities": {
+      "player": {
+        "x": 6,
+        "y": 1
+      },
+      "boxes": [
+        {
+          "x": 2,
+          "y": 2
+        },
+        {
+          "x": 6,
+          "y": 2
+        },
+        {
+          "x": 2,
+          "y": 4
+        }
+      ],
+      "goals": [
+        {
+          "x": 2,
+          "y": 2
+        },
+        {
+          "x": 7,
+          "y": 2
+        },
+        {
+          "x": 6,
+          "y": 3
+        }
+      ]
+    },
+    "meta": {
+      "isTutorial": false,
+      "solvable": true,
+      "parMoves": 21,
+      "parPushes": 10,
+      "solverStatus": "solvable"
+    },
+    "grid": {
+      "width": 9,
+      "height": 7,
+      "terrain": [
+        "#########",
+        "#.......#",
+        "#..###..#",
+        "#.......#",
+        "#..#....#",
+        "#.......#",
+        "#########"
+      ]
+    }
+  },
+  {
+    "schemaVersion": "1.0",
+    "id": "official-009",
+    "title": "分道扬镳",
+    "topology": {
+      "kind": "plane",
+      "wrapX": false,
+      "wrapY": false
+    },
+    "entities": {
+      "player": {
+        "x": 1,
+        "y": 4
+      },
+      "boxes": [
+        {
+          "x": 1,
+          "y": 2
+        },
+        {
+          "x": 3,
+          "y": 5
+        },
+        {
+          "x": 5,
+          "y": 5
+        }
+      ],
+      "goals": [
+        {
+          "x": 1,
+          "y": 3
+        },
+        {
+          "x": 2,
+          "y": 3
+        },
+        {
+          "x": 6,
+          "y": 3
+        }
+      ]
+    },
+    "meta": {
+      "isTutorial": false,
+      "solvable": true,
+      "parMoves": 26,
+      "parPushes": 7,
+      "solverStatus": "solvable"
+    },
+    "grid": {
+      "width": 10,
+      "height": 8,
+      "terrain": [
+        "##########",
+        "#........#",
+        "#..##....#",
+        "#..#.....#",
+        "#.....##.#",
+        "#.....#..#",
+        "#........#",
+        "##########"
+      ]
+    }
+  },
+  {
+    "schemaVersion": "1.0",
+    "id": "official-010",
+    "title": "留一条路",
+    "topology": {
+      "kind": "plane",
+      "wrapX": false,
+      "wrapY": false
+    },
+    "entities": {
+      "player": {
+        "x": 1,
+        "y": 1
+      },
+      "boxes": [
+        {
+          "x": 1,
+          "y": 2
+        },
+        {
+          "x": 6,
+          "y": 2
+        }
+      ],
+      "goals": [
+        {
+          "x": 6,
+          "y": 5
+        },
+        {
+          "x": 1,
+          "y": 6
+        }
+      ]
+    },
+    "meta": {
+      "isTutorial": false,
+      "solvable": true,
+      "parMoves": 16,
+      "parPushes": 7,
+      "solverStatus": "solvable"
+    },
+    "grid": {
+      "width": 8,
+      "height": 8,
+      "terrain": [
+        "########",
+        "#......#",
+        "#.####.#",
+        "#......#",
+        "#......#",
+        "#.####.#",
+        "#......#",
+        "########"
+      ]
+    }
+  },
+  {
+    "schemaVersion": "1.0",
+    "id": "official-011",
+    "title": "四角归位",
+    "topology": {
+      "kind": "plane",
+      "wrapX": false,
+      "wrapY": false
+    },
+    "entities": {
+      "player": {
+        "x": 5,
+        "y": 6
+      },
+      "boxes": [
+        {
+          "x": 1,
+          "y": 5
+        },
+        {
+          "x": 2,
+          "y": 5
+        },
+        {
+          "x": 6,
+          "y": 5
+        }
+      ],
+      "goals": [
+        {
+          "x": 1,
+          "y": 1
+        },
+        {
+          "x": 3,
+          "y": 1
+        },
+        {
+          "x": 2,
+          "y": 5
+        }
+      ]
+    },
+    "meta": {
+      "isTutorial": false,
+      "solvable": true,
+      "parMoves": 22,
+      "parPushes": 11,
+      "solverStatus": "solvable"
+    },
+    "grid": {
+      "width": 9,
+      "height": 8,
+      "terrain": [
+        "#########",
+        "#.......#",
+        "#.#..#..#",
+        "#....#..#",
+        "#..#....#",
+        "#..#.#..#",
+        "#.......#",
+        "#########"
+      ]
+    }
+  },
+  {
+    "schemaVersion": "1.0",
+    "id": "official-012",
+    "title": "绕一圈",
+    "topology": {
+      "kind": "cylinder",
+      "wrapX": true,
+      "wrapY": false
+    },
+    "entities": {
+      "player": {
+        "x": 3,
+        "y": 1
+      },
+      "boxes": [
+        {
+          "x": 4,
+          "y": 1
+        },
+        {
+          "x": 2,
+          "y": 3
+        }
+      ],
+      "goals": [
+        {
+          "x": 1,
+          "y": 1
+        },
+        {
+          "x": 6,
+          "y": 4
+        }
+      ]
+    },
+    "meta": {
+      "isTutorial": false,
+      "solvable": true,
+      "parMoves": 14,
+      "parPushes": 7,
+      "solverStatus": "solvable"
+    },
+    "grid": {
+      "width": 7,
+      "height": 6,
+      "terrain": [
+        "#######",
+        ".......",
+        "..#.#..",
+        ".......",
+        "..#.#..",
+        "#######"
+      ]
+    }
+  },
+  {
+    "schemaVersion": "1.0",
+    "id": "official-013",
+    "title": "左顾右盼",
+    "topology": {
+      "kind": "cylinder",
+      "wrapX": true,
+      "wrapY": false
+    },
+    "entities": {
+      "player": {
+        "x": 4,
+        "y": 4
+      },
+      "boxes": [
+        {
+          "x": 6,
+          "y": 1
+        },
+        {
+          "x": 4,
+          "y": 3
+        },
+        {
+          "x": 7,
+          "y": 4
+        }
+      ],
+      "goals": [
+        {
+          "x": 3,
+          "y": 1
+        },
+        {
+          "x": 6,
+          "y": 2
+        },
+        {
+          "x": 1,
+          "y": 3
+        }
+      ]
+    },
+    "meta": {
+      "isTutorial": false,
+      "solvable": true,
+      "parMoves": 21,
+      "parPushes": 11,
+      "solverStatus": "solvable"
+    },
+    "grid": {
+      "width": 8,
+      "height": 7,
+      "terrain": [
+        "########",
+        "........",
+        "..#..#..",
+        "........",
+        ".#.#.#..",
+        "........",
+        "########"
+      ]
+    }
+  },
+  {
+    "schemaVersion": "1.0",
+    "id": "official-014",
+    "title": "绕过挡板",
+    "topology": {
+      "kind": "cylinder",
+      "wrapX": true,
+      "wrapY": false
+    },
+    "entities": {
+      "player": {
+        "x": 6,
+        "y": 1
+      },
+      "boxes": [
+        {
+          "x": 2,
+          "y": 1
+        },
+        {
+          "x": 8,
+          "y": 4
+        },
+        {
+          "x": 1,
+          "y": 5
+        }
+      ],
+      "goals": [
+        {
+          "x": 8,
+          "y": 1
+        },
+        {
+          "x": 1,
+          "y": 2
+        },
+        {
+          "x": 6,
+          "y": 5
+        }
+      ]
+    },
+    "meta": {
+      "isTutorial": false,
+      "solvable": true,
+      "parMoves": 23,
+      "parPushes": 11,
+      "solverStatus": "solvable"
+    },
+    "grid": {
+      "width": 9,
+      "height": 7,
+      "terrain": [
+        "#########",
+        ".........",
+        "..#...#..",
+        ".........",
+        ".#..#..#.",
+        ".........",
+        "#########"
+      ]
+    }
+  },
+  {
+    "schemaVersion": "1.0",
+    "id": "official-015",
+    "title": "两头相会",
+    "topology": {
+      "kind": "cylinder",
+      "wrapX": true,
+      "wrapY": false
+    },
+    "entities": {
+      "player": {
+        "x": 3,
+        "y": 5
+      },
+      "boxes": [
+        {
+          "x": 1,
+          "y": 3
+        },
+        {
+          "x": 7,
+          "y": 3
+        },
+        {
+          "x": 2,
+          "y": 4
+        }
+      ],
+      "goals": [
+        {
+          "x": 6,
+          "y": 4
+        },
+        {
+          "x": 7,
+          "y": 4
+        },
+        {
+          "x": 6,
+          "y": 6
+        }
+      ]
+    },
+    "meta": {
+      "isTutorial": false,
+      "solvable": true,
+      "parMoves": 26,
+      "parPushes": 11,
+      "solverStatus": "solvable"
+    },
+    "grid": {
+      "width": 8,
+      "height": 8,
+      "terrain": [
+        "########",
+        "........",
+        ".#....#.",
+        "...#....",
+        "....#...",
+        ".#....#.",
+        "........",
+        "########"
+      ]
+    }
+  },
+  {
+    "schemaVersion": "1.0",
+    "id": "official-016",
+    "title": "上下之间",
+    "topology": {
+      "kind": "cylinder",
+      "wrapX": false,
+      "wrapY": true
+    },
+    "entities": {
+      "player": {
+        "x": 3,
+        "y": 3
+      },
+      "boxes": [
+        {
+          "x": 2,
+          "y": 0
+        },
+        {
+          "x": 3,
+          "y": 6
+        }
+      ],
+      "goals": [
+        {
+          "x": 4,
+          "y": 1
+        },
+        {
+          "x": 1,
+          "y": 5
+        }
+      ]
+    },
+    "meta": {
+      "isTutorial": false,
+      "solvable": true,
+      "parMoves": 13,
+      "parPushes": 6,
+      "solverStatus": "solvable"
+    },
+    "grid": {
+      "width": 6,
+      "height": 7,
+      "terrain": [
+        "#....#",
+        "#....#",
+        "..##..",
+        "#....#",
+        "..##..",
+        "#....#",
+        "#....#"
+      ]
+    }
+  },
+  {
+    "schemaVersion": "1.0",
+    "id": "official-017",
+    "title": "翻过山脊",
+    "topology": {
+      "kind": "cylinder",
+      "wrapX": false,
+      "wrapY": true
+    },
+    "entities": {
+      "player": {
+        "x": 2,
+        "y": 5
+      },
+      "boxes": [
+        {
+          "x": 4,
+          "y": 0
+        },
+        {
+          "x": 4,
+          "y": 4
+        },
+        {
+          "x": 5,
+          "y": 7
+        }
+      ],
+      "goals": [
+        {
+          "x": 4,
+          "y": 1
+        },
+        {
+          "x": 1,
+          "y": 3
+        },
+        {
+          "x": 5,
+          "y": 4
+        }
+      ]
+    },
+    "meta": {
+      "isTutorial": false,
+      "solvable": true,
+      "parMoves": 18,
+      "parPushes": 10,
+      "solverStatus": "solvable"
+    },
+    "grid": {
+      "width": 7,
+      "height": 8,
+      "terrain": [
+        "#.....#",
+        "#.....#",
+        "..#.#..",
+        "#.....#",
+        ".#.#...",
+        "#.....#",
+        "..#.#..",
+        "#.....#"
+      ]
+    }
+  },
+  {
+    "schemaVersion": "1.0",
+    "id": "official-018",
+    "title": "一条竖缝",
+    "topology": {
+      "kind": "cylinder",
+      "wrapX": false,
+      "wrapY": true
+    },
+    "entities": {
+      "player": {
+        "x": 6,
+        "y": 4
+      },
+      "boxes": [
+        {
+          "x": 5,
+          "y": 0
+        },
+        {
+          "x": 2,
+          "y": 3
+        },
+        {
+          "x": 1,
+          "y": 6
+        }
+      ],
+      "goals": [
+        {
+          "x": 2,
+          "y": 0
+        },
+        {
+          "x": 1,
+          "y": 1
+        },
+        {
+          "x": 0,
+          "y": 3
+        }
+      ]
+    },
+    "meta": {
+      "isTutorial": false,
+      "solvable": true,
+      "parMoves": 25,
+      "parPushes": 14,
+      "solverStatus": "solvable"
+    },
+    "grid": {
+      "width": 8,
+      "height": 7,
+      "terrain": [
+        "#......#",
+        "#..##..#",
+        "#......#",
+        "...#...#",
+        "#......#",
+        "#..##..#",
+        "#......#"
+      ]
+    }
+  },
+  {
+    "schemaVersion": "1.0",
+    "id": "official-019",
+    "title": "从容折返",
+    "topology": {
+      "kind": "cylinder",
+      "wrapX": false,
+      "wrapY": true
+    },
+    "entities": {
+      "player": {
+        "x": 6,
+        "y": 3
+      },
+      "boxes": [
+        {
+          "x": 3,
+          "y": 1
+        },
+        {
+          "x": 2,
+          "y": 3
+        },
+        {
+          "x": 5,
+          "y": 3
+        }
+      ],
+      "goals": [
+        {
+          "x": 1,
+          "y": 2
+        },
+        {
+          "x": 3,
+          "y": 2
+        },
+        {
+          "x": 5,
+          "y": 7
+        }
+      ]
+    },
+    "meta": {
+      "isTutorial": false,
+      "solvable": true,
+      "parMoves": 21,
+      "parPushes": 13,
+      "solverStatus": "solvable"
+    },
+    "grid": {
+      "width": 7,
+      "height": 8,
+      "terrain": [
+        "#.....#",
+        ".#...#.",
+        "#.....#",
+        "...#...",
+        "#.....#",
+        ".#...#.",
+        "#.....#",
+        "#.....#"
+      ]
+    }
+  },
+  {
+    "schemaVersion": "1.0",
+    "id": "official-020",
+    "title": "四面来风",
+    "topology": {
+      "kind": "torus",
+      "wrapX": true,
+      "wrapY": true
+    },
+    "entities": {
+      "player": {
+        "x": 6,
+        "y": 1
+      },
+      "boxes": [
+        {
+          "x": 0,
+          "y": 1
+        },
+        {
+          "x": 5,
+          "y": 6
+        }
+      ],
+      "goals": [
+        {
+          "x": 1,
+          "y": 0
+        },
+        {
+          "x": 2,
+          "y": 1
+        }
+      ]
+    },
+    "meta": {
+      "isTutorial": false,
+      "solvable": true,
+      "parMoves": 13,
+      "parPushes": 6,
+      "solverStatus": "solvable"
+    },
+    "grid": {
+      "width": 7,
+      "height": 7,
+      "terrain": [
+        ".......",
+        ".......",
+        "..#.#..",
+        ".......",
+        "..#.#..",
+        ".......",
+        "......."
+      ]
+    }
+  },
+  {
+    "schemaVersion": "1.0",
+    "id": "official-021",
+    "title": "兜兜转转",
+    "topology": {
+      "kind": "torus",
+      "wrapX": true,
+      "wrapY": true
+    },
+    "entities": {
+      "player": {
+        "x": 3,
+        "y": 5
+      },
+      "boxes": [
+        {
+          "x": 0,
+          "y": 2
+        },
+        {
+          "x": 6,
+          "y": 4
+        }
+      ],
+      "goals": [
+        {
+          "x": 0,
+          "y": 1
+        },
+        {
+          "x": 4,
+          "y": 1
+        }
+      ]
+    },
+    "meta": {
+      "isTutorial": false,
+      "solvable": true,
+      "parMoves": 18,
+      "parPushes": 6,
+      "solverStatus": "solvable"
+    },
+    "grid": {
+      "width": 8,
+      "height": 7,
+      "terrain": [
+        "...##...",
+        "........",
+        ".#....#.",
+        "........",
+        "...#....",
+        "..#..#..",
+        "........"
+      ]
+    }
+  },
+  {
+    "schemaVersion": "1.0",
+    "id": "official-022",
+    "title": "周而复始",
+    "topology": {
+      "kind": "torus",
+      "wrapX": true,
+      "wrapY": true
+    },
+    "entities": {
+      "player": {
+        "x": 6,
+        "y": 5
+      },
+      "boxes": [
+        {
+          "x": 5,
+          "y": 1
+        },
+        {
+          "x": 2,
+          "y": 2
+        },
+        {
+          "x": 1,
+          "y": 5
+        }
+      ],
+      "goals": [
+        {
+          "x": 3,
+          "y": 2
+        },
+        {
+          "x": 5,
+          "y": 4
+        },
+        {
+          "x": 4,
+          "y": 5
+        }
+      ]
+    },
+    "meta": {
+      "isTutorial": false,
+      "solvable": true,
+      "parMoves": 21,
+      "parPushes": 7,
+      "solverStatus": "solvable"
+    },
+    "grid": {
+      "width": 9,
+      "height": 8,
+      "terrain": [
+        ".........",
+        "..#...#..",
+        ".........",
+        "...#.....",
+        ".#.....#.",
+        ".........",
+        "....#....",
+        "........."
+      ]
+    }
+  },
+  {
+    "schemaVersion": "1.0",
+    "id": "official-023",
+    "title": "网中的箱子",
+    "topology": {
+      "kind": "torus",
+      "wrapX": true,
+      "wrapY": true
+    },
+    "entities": {
+      "player": {
+        "x": 0,
+        "y": 3
+      },
+      "boxes": [
+        {
+          "x": 3,
+          "y": 3
+        },
+        {
+          "x": 4,
+          "y": 4
+        },
+        {
+          "x": 6,
+          "y": 5
+        }
+      ],
+      "goals": [
+        {
+          "x": 7,
+          "y": 2
+        },
+        {
+          "x": 2,
+          "y": 3
+        },
+        {
+          "x": 7,
+          "y": 5
+        }
+      ]
+    },
+    "meta": {
+      "isTutorial": false,
+      "solvable": true,
+      "parMoves": 24,
+      "parPushes": 11,
+      "solverStatus": "solvable"
+    },
+    "grid": {
+      "width": 8,
+      "height": 8,
+      "terrain": [
+        "..##....",
+        "........",
+        ".#..#...",
+        ".....#..",
+        "..#.....",
+        ".....#..",
+        ".#..#...",
+        "........"
+      ]
+    }
+  },
+  {
+    "schemaVersion": "1.0",
+    "id": "official-024",
+    "title": "穿过折线",
+    "topology": {
+      "kind": "sphere",
+      "faceSize": 3,
+      "shape": "cube"
+    },
+    "entities": {
+      "player": {
+        "face": "R",
+        "x": 0,
+        "y": 2
+      },
+      "boxes": [
+        {
+          "face": "F",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "face": "R",
+          "x": 2,
+          "y": 2
+        }
+      ],
+      "goals": [
+        {
+          "face": "L",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "face": "D",
+          "x": 2,
+          "y": 0
+        }
+      ]
+    },
+    "meta": {
+      "isTutorial": false,
+      "solvable": true,
+      "parMoves": 17,
+      "parPushes": 10,
+      "solverStatus": "solvable"
+    },
+    "faces": {
+      "U": [
+        "...",
+        ".#.",
+        "..."
+      ],
+      "F": [
+        "...",
+        "...",
+        "..."
+      ],
+      "R": [
+        "...",
+        ".#.",
+        "..."
+      ],
+      "B": [
+        "...",
+        "...",
+        "..."
+      ],
+      "L": [
+        "...",
+        ".~.",
+        "..."
+      ],
+      "D": [
+        "...",
+        "...",
+        "..."
+      ]
+    }
+  },
+  {
+    "schemaVersion": "1.0",
+    "id": "official-025",
+    "title": "屋顶与墙角",
+    "topology": {
+      "kind": "sphere",
+      "faceSize": 4,
+      "shape": "roundedCube"
+    },
+    "entities": {
+      "player": {
+        "face": "D",
+        "x": 3,
+        "y": 1
+      },
+      "boxes": [
+        {
+          "face": "B",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "face": "L",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "face": "D",
+          "x": 0,
+          "y": 2
+        }
+      ],
+      "goals": [
+        {
+          "face": "U",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "face": "R",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "face": "L",
+          "x": 3,
+          "y": 1
+        }
+      ]
+    },
+    "meta": {
+      "isTutorial": false,
+      "solvable": true,
+      "parMoves": 21,
+      "parPushes": 11,
+      "solverStatus": "solvable"
+    },
+    "faces": {
+      "U": [
+        "....",
+        ".##.",
+        ".##.",
+        "...."
+      ],
+      "F": [
+        "....",
+        "....",
+        "..#.",
+        "...."
+      ],
+      "R": [
+        "....",
+        "....",
+        "....",
+        "...."
+      ],
+      "B": [
+        "....",
+        ".##.",
+        "....",
+        "...."
+      ],
+      "L": [
+        "....",
+        ".~~.",
+        ".~~.",
+        "...."
+      ],
+      "D": [
+        "....",
+        "....",
+        "....",
+        "...."
+      ]
+    }
+  },
+  {
+    "schemaVersion": "1.0",
+    "id": "official-026",
+    "title": "玲珑心",
+    "topology": {
+      "kind": "sphere",
+      "faceSize": 3,
+      "shape": "cube"
+    },
+    "entities": {
+      "player": {
+        "face": "R",
+        "x": 0,
+        "y": 2
+      },
+      "boxes": [
+        {
+          "face": "F",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "face": "R",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "face": "D",
+          "x": 0,
+          "y": 1
+        }
+      ],
+      "goals": [
+        {
+          "face": "U",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "face": "R",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "face": "L",
+          "x": 2,
+          "y": 1
+        }
+      ]
+    },
+    "meta": {
+      "isTutorial": false,
+      "solvable": true,
+      "parMoves": 21,
+      "parPushes": 11,
+      "solverStatus": "solvable"
+    },
+    "faces": {
+      "U": [
+        ".~.",
+        "...",
+        ".~."
+      ],
+      "F": [
+        "...",
+        ".#.",
+        "..."
+      ],
+      "R": [
+        "...",
+        "...",
+        ".#."
+      ],
+      "B": [
+        ".#.",
+        "...",
+        "..."
+      ],
+      "L": [
+        "...",
+        ".#.",
+        "..."
+      ],
+      "D": [
+        "...",
+        "...",
+        ".#."
+      ]
+    }
+  },
+  {
+    "schemaVersion": "1.0",
+    "id": "official-027",
+    "title": "方块的背面",
+    "topology": {
+      "kind": "sphere",
+      "faceSize": 4,
+      "shape": "roundedCube"
+    },
+    "entities": {
+      "player": {
+        "face": "F",
+        "x": 0,
+        "y": 3
+      },
+      "boxes": [
+        {
+          "face": "F",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "face": "F",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "face": "L",
+          "x": 1,
+          "y": 0
+        }
+      ],
+      "goals": [
+        {
+          "face": "F",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "face": "B",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "face": "L",
+          "x": 3,
+          "y": 3
+        }
+      ]
+    },
+    "meta": {
+      "isTutorial": false,
+      "solvable": true,
+      "parMoves": 20,
+      "parPushes": 11,
+      "solverStatus": "solvable"
+    },
+    "faces": {
+      "U": [
+        "~..~",
+        "....",
+        "....",
+        "~..~"
+      ],
+      "F": [
+        "....",
+        ".##.",
+        "....",
+        "...."
+      ],
+      "R": [
+        "....",
+        "....",
+        "..#.",
+        "...."
+      ],
+      "B": [
+        "....",
+        "....",
+        "....",
+        "...."
+      ],
+      "L": [
+        "....",
+        "~..~",
+        "....",
+        "...."
+      ],
+      "D": [
+        "....",
+        "....",
+        ".##.",
+        "...."
+      ]
+    }
+  }
+]
